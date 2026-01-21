@@ -1,0 +1,185 @@
+# Browsers and devices configuration for cross-browser testing
+
+# Desktop browsers configuration
+desktop:
+  chrome:
+    name: chrome
+    display_name: Google Chrome
+    versions:
+      - latest
+      - latest-1
+      - latest-2
+    default_version: latest
+    options:
+      headless: false
+      incognito: false
+      window_size: 1920x1080
+      args:
+        - --start-maximized
+        - --disable-infobars
+        - --disable-extensions
+        - --disable-notifications
+        - --disable-gpu
+      experimental_options: {}
+  
+  firefox:
+    name: firefox
+    display_name: Mozilla Firefox
+    versions:
+      - latest
+      - latest-1
+    default_version: latest
+    options:
+      headless: false
+      private: true
+      window_size: 1920x1080
+      preferences:
+        browser.download.folderList: 2
+        browser.download.dir: /tmp/downloads
+        browser.helperApps.neverAsk.saveToDisk: "application/pdf"
+  
+  edge:
+    name: msedge
+    display_name: Microsoft Edge
+    versions:
+      - latest
+    default_version: latest
+    options:
+      headless: false
+      start_maximized: true
+
+# Mobile browsers configuration
+mobile:
+  android:
+    chrome:
+      platform_name: android
+      platform_version: 12.0
+      device_name: Samsung Galaxy S22
+      browser_name: chrome
+      os_version: 12.0
+      real_mobile: true
+      
+    samsung:
+      platform_name: android
+      platform_version: 12.0
+      device_name: Samsung Galaxy S22
+      browser_name: Samsung
+      os_version: 12.0
+      real_mobile: true
+  
+  ios:
+    safari:
+      platform_name: ios
+      platform_version: 16
+      device_name: iPhone 14
+      browser_name: safari
+      os_version: 16
+      real_mobile: true
+
+# BrowserStack specific configurations
+browserstack:
+  local: true
+  local_identifier: workflowpro_test
+  network_logs: true
+  console_logs: info
+  debug: true
+  project: WorkflowPro
+  build: ${GITHUB_RUN_NUMBER:-local}
+  name: ${TEST_NAME:-local_test}
+  resolution: 1920x1080
+  selenium_version: 4.3.0
+  idle_timeout: 300
+  timezone: "UTC"
+  geoLocation: "US"
+
+# Default test configurations
+defaults:
+  browser: chrome
+  version: latest
+  platform: Windows 11
+  window_size: 1920x1080
+  headless: false
+  implicit_wait: 10
+  explicit_wait: 30
+  page_load_timeout: 60
+  script_timeout: 30
+  accept_ssl_certs: true
+  unhandled_prompt_behavior: accept
+  accept_insecure_certs: true
+
+# Test environment specific overrides
+environments:
+  local:
+    browser: chrome
+    headless: true
+    
+  ci:
+    browser: chrome
+    headless: true
+    window_size: 1920x1080
+    
+  staging:
+    browser: chrome
+    headless: false
+    
+  production:
+    browser: chrome
+    headless: false
+
+# Test-specific configurations
+test_config:
+  screenshot_on_failure: true
+  screenshot_on_success: false
+  video_recording: true
+  network_logs: true
+  console_logs: true
+  performance_logs: true
+  visual_regression: true
+  accessibility_testing: true
+
+# Mobile device configurations
+device_matrix:
+  - device: iPhone 14
+    os: ios
+    os_version: 16
+    real_mobile: true
+    
+  - device: Samsung Galaxy S22
+    os: android
+    os_version: 12.0
+    real_mobile: true
+    
+  - device: Google Pixel 7
+    os: android
+    os_version: 13.0
+    real_mobile: true
+
+# Browser capabilities for Selenium/Playwright
+capabilities:
+  chrome:
+    browserName: chrome
+    browserVersion: latest
+    platformName: windows
+    'goog:chromeOptions':
+      args:
+        - --start-maximized
+        - --disable-infobars
+        - --disable-extensions
+        - --disable-notifications
+        - --disable-gpu
+      prefs:
+        profile.default_content_settings.popups: 0
+        download.default_directory: /tmp/downloads
+  
+  firefox:
+    browserName: firefox
+    browserVersion: latest
+    platformName: windows
+    'moz:firefoxOptions':
+      args:
+        - --width=1920
+        - --height=1080
+      prefs:
+        browser.download.folderList: 2
+        browser.download.dir: /tmp/downloads
+        browser.helperApps.neverAsk.saveToDisk: "application/pdf"

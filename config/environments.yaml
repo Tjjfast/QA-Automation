@@ -1,0 +1,90 @@
+# Environment configurations for different deployment environments
+
+# Common settings across all environments
+common:
+  api:
+    timeout: 30
+    version: v1
+    auth_type: jwt
+  
+  web:
+    default_timeout: 30
+    element_timeout: 10
+    page_load_timeout: 60
+    wait_for_network_idle: true
+  
+  mobile:
+    app_wait_activity: *
+    auto_grant_permissions: true
+    no_reset: false
+    full_reset: false
+
+# Development environment
+dev:
+  extends: common
+  name: Development
+  base_url: https://dev.workflowpro.com
+  api_url: https://api.dev.workflowpro.com
+  users:
+    admin:
+      email: admin@dev.workflowpro.com
+      password: ${DEV_ADMIN_PASSWORD}
+  features:
+    enable_sso: false
+    enable_mfa: false
+
+# Staging environment
+staging:
+  extends: common
+  name: Staging
+  base_url: https://staging.workflowpro.com
+  api_url: https://api.staging.workflowpro.com
+  users:
+    admin:
+      email: admin@staging.workflowpro.com
+      password: ${STAGING_ADMIN_PASSWORD}
+  features:
+    enable_sso: true
+    enable_mfa: true
+
+# Production environment
+prod:
+  extends: common
+  name: Production
+  base_url: https://app.workflowpro.com
+  api_url: https://api.workflowpro.com
+  users:
+    admin:
+      email: admin@workflowpro.com
+      password: ${PROD_ADMIN_PASSWORD}
+  features:
+    enable_sso: true
+    enable_mfa: true
+    enable_analytics: true
+
+# Local development environment
+local:
+  extends: common
+  name: Local
+  base_url: http://localhost:3000
+  api_url: http://localhost:8000
+  users:
+    admin:
+      email: admin@local.workflowpro.com
+      password: admin123
+  features:
+    enable_sso: false
+    enable_mfa: false
+
+# Environment-specific overrides for specific test types
+browserstack:
+  extends: ${ENV:TEST_ENV:local}
+  mobile:
+    app_activity: .MainActivity
+    auto_grant_permissions: true
+    no_reset: true
+    full_reset: false
+
+# Default environment to use when none is specified
+default: &default
+  <<: *local

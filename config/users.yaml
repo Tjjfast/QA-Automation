@@ -1,0 +1,124 @@
+# User roles and their configurations for testing
+
+# Admin role configuration
+admin:
+  role: admin
+  permissions:
+    - "*:*"  # Wildcard for all permissions
+  default_tenant: company1
+  tenants:
+    - company1
+    - company2
+  test_users:
+    - email: admin@company1.workflowpro.com
+      password: ${ADMIN_PASSWORD}
+      first_name: "Admin"
+      last_name: "User"
+      is_active: true
+    - email: admin@company2.workflowpro.com
+      password: ${ADMIN_PASSWORD}
+      first_name: "Admin"
+      last_name: "User"
+      is_active: true
+
+# Manager role configuration
+manager:
+  role: manager
+  permissions:
+    - "project:create"
+    - "project:read"
+    - "project:update"
+    - "task:create"
+    - "task:read"
+    - "task:update"
+    - "team:read"
+    - "report:generate"
+  default_tenant: company1
+  test_users:
+    - email: manager@company1.workflowpro.com
+      password: ${MANAGER_PASSWORD}
+      first_name: "Manager"
+      last_name: "One"
+      is_active: true
+    - email: manager@company2.workflowpro.com
+      password: ${MANAGER_PASSWORD}
+      first_name: "Manager"
+      last_name: "Two"
+      is_active: true
+
+# Employee role configuration
+employee:
+  role: employee
+  permissions:
+    - "task:read"
+    - "task:update_own"
+    - "project:read"
+    - "calendar:view"
+  default_tenant: company1
+  test_users:
+    - email: employee1@company1.workflowpro.com
+      password: ${EMPLOYEE_PASSWORD}
+      first_name: "Employee"
+      last_name: "One"
+      is_active: true
+    - email: employee2@company1.workflowpro.com
+      password: ${EMPLOYEE_PASSWORD}
+      first_name: "Employee"
+      last_name: "Two"
+      is_active: true
+    - email: employee1@company2.workflowpro.com
+      password: ${EMPLOYEE_PASSWORD}
+      first_name: "Employee"
+      last_name: "Three"
+      is_active: true
+
+# Read-only user configuration
+read_only:
+  role: read_only
+  permissions:
+    - "project:read"
+    - "task:read"
+    - "report:view"
+  default_tenant: company1
+  test_users:
+    - email: viewer@company1.workflowpro.com
+      password: ${READONLY_PASSWORD}
+      first_name: "Viewer"
+      last_name: "User"
+      is_active: true
+
+# Test data generation
+user_data:
+  domains:
+    - company1.workflowpro.com
+    - company2.workflowpro.com
+  password_policy:
+    min_length: 8
+    require_uppercase: true
+    require_lowercase: true
+    require_numbers: true
+    require_special_chars: true
+  default_password: ${DEFAULT_USER_PASSWORD}
+
+# Default user settings
+defaults:
+  timezone: "UTC"
+  locale: "en-US"
+  theme: "light"
+  items_per_page: 25
+  notifications_enabled: true
+  email_notifications: true
+  push_notifications: true
+
+# User status mappings
+status_mapping:
+  active: 1
+  inactive: 0
+  pending: 2
+  suspended: 3
+
+# User metadata
+metadata:
+  test_data_source: "synthetic"
+  data_generation_timestamp: "2023-01-01T00:00:00Z"
+  version: "1.0.0"

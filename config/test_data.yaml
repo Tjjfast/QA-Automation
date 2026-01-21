@@ -1,0 +1,147 @@
+# Test data configuration for WorkflowPro test automation
+
+# Project test data
+projects:
+  - id: "proj_001"
+    name: "E-Commerce Platform"
+    description: "Development of new e-commerce platform with React and Node.js"
+    status: "In Progress"
+    start_date: "2023-01-15"
+    end_date: "2023-06-30"
+    budget: 150000
+    priority: "High"
+    tags: ["web", "ecommerce", "react"]
+    tenant: "company1"
+    
+  - id: "proj_002"
+    name: "Mobile Banking App"
+    description: "Cross-platform mobile banking application with biometric auth"
+    status: "Planning"
+    start_date: "2023-03-01"
+    end_date: "2023-09-30"
+    budget: 250000
+    priority: "Critical"
+    tags: ["mobile", "finance", "react-native"]
+    tenant: "company1"
+    
+  - id: "proj_003"
+    name: "Data Analytics Dashboard"
+    description: "Real-time analytics dashboard with data visualization"
+    status: "Completed"
+    start_date: "2022-11-01"
+    end_date: "2023-02-28"
+    budget: 85000
+    priority: "Medium"
+    tags: ["analytics", "dashboard", "react"]
+    tenant: "company2"
+
+# Task test data
+tasks:
+  - id: "task_001"
+    project_id: "proj_001"
+    title: "Design database schema"
+    description: "Create initial database schema with tables and relationships"
+    status: "In Progress"
+    priority: "High"
+    assignee: "user_001"
+    due_date: "2023-02-15"
+    estimated_hours: 16
+    tags: ["database", "design"]
+    
+  - id: "task_002"
+    project_id: "proj_001"
+    title: "Implement user authentication"
+    description: "Set up JWT authentication with email/password and social logins"
+    status: "To Do"
+    priority: "High"
+    assignee: ""
+    due_date: "2023-02-28"
+    estimated_hours: 24
+    tags: ["auth", "security"]
+
+# User test data
+users:
+  - id: "user_001"
+    email: "john.doe@company1.workflowpro.com"
+    first_name: "John"
+    last_name: "Doe"
+    role: "Developer"
+    department: "Engineering"
+    tenant: "company1"
+    
+  - id: "user_002"
+    email: "jane.smith@company1.workflowpro.com"
+    first_name: "Jane"
+    last_name: "Smith"
+    role: "QA Engineer"
+    department: "Quality Assurance"
+    tenant: "company1"
+
+# Test data generation rules
+data_generation:
+  projects:
+    min: 5
+    max: 10
+    status_distribution:
+      "Planning": 0.2
+      "In Progress": 0.5
+      "On Hold": 0.1
+      "Completed": 0.2
+    
+  tasks_per_project:
+    min: 3
+    max: 15
+    status_distribution:
+      "To Do": 0.3
+      "In Progress": 0.4
+      "In Review": 0.2
+      "Done": 0.1
+  
+  users_per_tenant:
+    min: 5
+    max: 20
+    roles:
+      - "Admin"
+      - "Manager"
+      - "Developer"
+      - "QA Engineer"
+      - "Designer"
+      - "Product Owner"
+
+# Test data cleanup rules
+data_cleanup:
+  enabled: true
+  preserve_data: false
+  cleanup_strategy: "after_test"  # after_test, after_suite, never
+  preserved_tags:
+    - "do_not_delete"
+    - "reference"
+
+# Test data validation rules
+validation:
+  required_fields:
+    project: ["id", "name", "status", "tenant"]
+    task: ["id", "title", "status", "project_id"]
+    user: ["id", "email", "first_name", "last_name", "tenant"]
+  
+  field_formats:
+    email: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+    date: "^\\d{4}-\\d{2}-\\d{2}$"
+    uuid: "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+
+# Test data versioning
+version: 1.0.0
+last_updated: "2023-11-15T10:00:00Z"
+
+# Test data sources
+data_sources:
+  primary: "synthetic"
+  fallback: "fixtures"
+  external_sources: []
+
+# Test data caching
+caching:
+  enabled: true
+  ttl: 3600  # 1 hour in seconds
+  strategy: "lru"  # least recently used
+  max_size: 1000  # max number of items to cache
